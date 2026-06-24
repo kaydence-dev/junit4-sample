@@ -1,0 +1,20 @@
+name: Maven CI
+
+# Runs on push AND pull_request so the base commit gets a green run and every
+# migration PR is checked the same way — which is what the CI-verification step
+# compares against.
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Build and test
+        run: mvn -B test
